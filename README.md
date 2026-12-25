@@ -61,3 +61,18 @@ Triggers on any `AWS Console Sign In via CloudTrail` or `AWS API Call via CloudT
 ├── eventbridge.tf         # EventBridge rules, targets, and Lambda resource-based permissions
 ├── architecture.png       # System architecture diagram
 └── .gitignore             # Excludes tfstate, tfvars, local plugins, and build artifacts
+
+## MITRE ATT&CK (Cloud) Mapping
+
+Every detection rule in this pipeline is aligned with real-world cloud adversary techniques from the **MITRE ATT&CK IaaS / Cloud Matrix**:
+
+| Detection Rule | Monitored CloudTrail `eventName` Actions | MITRE ATT&CK Technique | Tactic |
+| :--- | :--- | :--- | :--- |
+| **Root Account Activity** | `ConsoleLogin`, Root API calls | **T1078.004** — Valid Accounts: Cloud Accounts | Initial Access, Privilege Escalation, Persistence |
+| **Managed Policy Attachment** | `AttachUserPolicy`, `AttachRolePolicy`, `AttachGroupPolicy` | **T1098.003** — Account Manipulation: Additional Cloud Roles | Persistence, Privilege Escalation |
+| **Inline Policy Injection** | `PutUserPolicy`, `PutRolePolicy`, `PutGroupPolicy` | **T1098.003** — Account Manipulation: Additional Cloud Roles | Persistence, Privilege Escalation |
+| **Policy Version Tampering** | `CreatePolicyVersion`, `SetDefaultPolicyVersion` | **T1098.003** — Account Manipulation: Additional Cloud Roles | Persistence, Privilege Escalation |
+| **Role & Group Hijacking** | `UpdateAssumeRolePolicy`, `AddUserToGroup` | **T1098.003** — Account Manipulation: Additional Cloud Roles | Persistence, Privilege Escalation |
+| **Backdoor Key Creation** | `CreateAccessKey` | **T1098.001** — Account Manipulation: Additional Cloud Credentials | Persistence |
+
+---
